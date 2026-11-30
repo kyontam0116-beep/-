@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>浮世猫暦 2027</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* Layout: 錦絵の摺物のように、一枚ごとに「絵＋暦」。画面では2列、印刷ではA4一枚に一ヶ月。 */
+:root{
+  --washi:#efe5cf;      /* 和紙 */
+  --washi-deep:#e4d6b8;
+  --sumi:#27221f;       /* 墨 */
+  --ai:#1d3b63;         /* ベロ藍 */
+  --ai-soft:#6f8fb4;
+  --shu:#c4432b;        /* 朱 */
+  --kincha:#c4963a;     /* 金茶 */
+  --matsuba:#4f6a3a;    /* 松葉 */
+  --muted:#6d6254;
+  --f-display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--washi);color:var(--sumi);font-family:var(--f-body);font-size:14px;line-height:1.6;
+  background-image:radial-gradient(rgba(120,90,40,.06) 1px,transparent 1px);background-size:5px 5px;
+}
+.wrap{max-width:1180px;margin:0 auto;padding-block:40px 64px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.cover{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;
+  border-bottom:2px solid var(--sumi);padding-bottom:18px;margin-bottom:36px}
+.cover h1{font-family:var(--f-display);font-weight:800;font-size:clamp(40px,7vw,76px);line-height:1;margin:0;letter-spacing:.06em}
+.cover h1 small{display:block;font-size:.3em;letter-spacing:.3em;color:var(--shu);margin-bottom:10px;font-weight:700}
+.cover p{margin:0;max-width:34em;color:var(--muted);text-wrap:pretty}
+.cover .year{font-family:var(--f-display);font-size:15px;letter-spacing:.2em;color:var(--ai);font-weight:700}
+
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,500px),1fr));gap:40px 32px}
+.month{background:var(--washi);border:1.5px solid var(--sumi);box-shadow:5px 5px 0 var(--washi-deep);display:flex;flex-direction:column;min-width:0}
+.plate{position:relative;border-bottom:1.5px solid var(--sumi);aspect-ratio:4/3;max-width:100%;overflow:hidden;background:var(--washi)}
+.plate svg{display:block;width:100%;height:100%}
+.cartouche{position:absolute;top:12px;right:12px;writing-mode:vertical-rl;background:#f6efdc;border:1.5px solid var(--sumi);
+  outline:3px solid #f6efdc;font-family:var(--f-display);font-weight:700;padding:10px 5px;line-height:1.25;color:var(--sumi);
+  display:flex;gap:6px}
+.cartouche .series{font-size:10px;letter-spacing:.12em;color:var(--muted)}
+.cartouche .ttl{font-size:17px;letter-spacing:.14em}
+.seal{position:absolute;left:12px;bottom:12px;width:34px;height:34px;background:var(--shu);color:#f6efdc;
+  font-family:var(--f-display);font-weight:800;font-size:12px;line-height:1.05;display:grid;place-items:center;text-align:center;border-radius:3px;
+  writing-mode:vertical-rl;letter-spacing:0;opacity:.92}
+
+.cal{padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px}
+.mhead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.mnum{font-family:var(--f-display);font-weight:800;font-size:52px;line-height:.9;color:var(--ai);font-variant-numeric:tabular-nums}
+.mname{display:flex;flex-direction:column;line-height:1.2}
+.mname b{font-family:var(--f-display);font-size:22px;letter-spacing:.2em}
+.mname span{font-size:11px;letter-spacing:.24em;color:var(--muted);text-transform:uppercase}
+.sekki{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.sekki span{font-size:11px;border:1px solid var(--muted);padding:1px 7px;border-radius:2px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{font-weight:500;font-size:11px;letter-spacing:.1em;padding:4px 0;border-bottom:1px solid var(--sumi);color:var(--sumi)}
+th.sun{color:var(--shu)} th.sat{color:var(--ai)}
+td{vertical-align:top;height:50px;padding:4px 5px;border-bottom:1px dotted rgba(39,34,31,.3)}
+td .d{font-family:var(--f-display);font-weight:700;font-size:19px;line-height:1;font-variant-numeric:tabular-nums}
+td.sun .d,td.hol .d{color:var(--shu)} td.sat:not(.hol) .d{color:var(--ai)}
+td .h{display:block;font-size:9px;line-height:1.25;color:var(--shu);margin-top:3px;word-break:keep-all;overflow-wrap:anywhere}
+td .s{display:block;font-size:9px;line-height:1.25;color:var(--matsuba);margin-top:3px}
+td.empty{background:transparent}
+.note{font-size:11px;color:var(--muted)}
+footer{margin-top:48px;font-size:12px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+
+@media (max-width:440px){ td{height:44px;padding:3px} td .d{font-size:16px} .mnum{font-size:42px} .cal{padding:14px 12px 16px} .sekki{margin-left:0} }
+@media print{
+  @page{size:A4 portrait;margin:12mm}
+  body{background:#fff}
+  .wrap{padding:0;max-width:none}
+  header.cover,footer{display:none}
+  .months{display:block}
+  .month{break-after:page;box-shadow:none;height:270mm}
+  .plate{aspect-ratio:auto;height:150mm}
+  td{height:15mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="cover">
+    <div>
+      <h1><small>令和九年 · 丁未</small>浮世猫暦</h1>
+    </div>
+    <p><span class="year">二〇二七年 十二ヶ月</span><br>錦絵の色と線で描いた、十二匹の猫の暦。祝日・振替休日と二十四節気の日付入り。週は日曜はじまりです。</p>
+  </header>
+  <main class="months" id="months"></main>
+  <footer>
+    <span>浮世猫十二景 · 2027</span>
+    <span>節気の日付は日本時間で計算しています。</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+const YEAR = 2027;
+const C = {sumi:"#27221f",ai:"#1d3b63",aiSoft:"#6f8fb4",shu:"#c4432b",kincha:"#c4963a",matsu:"#4f6a3a",washi:"#efe5cf",paper:"#f6efdc",
+  pink:"#e7a9a9",peach:"#e98c8f",orange:"#d9873a",gofun:"#fbf7ec",grey:"#8d9196",night:"#14223a"};
+
+/* ---------- 祝日（振替休日・国民の休日を自動計算） ---------- */
+function nthMonday(m,n){const d=new Date(YEAR,m-1,1);const off=(8-d.getDay())%7;return 1+off+(n-1)*7;}
+const base = {
+  "1-1":"元日", [`1-${nthMonday(1,2)}`]:"成人の日", "2-11":"建国記念の日", "2-23":"天皇誕生日",
+  "3-21":"春分の日", "4-29":"昭和の日", "5-3":"憲法記念日", "5-4":"みどりの日", "5-5":"こどもの日",
+  [`7-${nthMonday(7,3)}`]:"海の日", "8-11":"山の日", [`9-${nthMonday(9,3)}`]:"敬老の日", "9-23":"秋分の日",
+  [`10-${nthMonday(10,2)}`]:"スポーツの日", "11-3":"文化の日", "11-23":"勤労感謝の日"
+};
+const holidays = Object.assign({}, base);
+const key = d => `${d.getMonth()+1}-${d.getDate()}`;
+// 振替休日: 祝日が日曜なら、次の祝日でない日
+Object.keys(base).forEach(k=>{
+  const [m,d]=k.split("-").map(Number); let dt=new Date(YEAR,m-1,d);
+  if(dt.getDay()===0){ do{dt.setDate(dt.getDate()+1);}while(holidays[key(dt)]); holidays[key(dt)]="振替休日"; }
+});
+// 国民の休日: 祝日に挟まれた平日
+for(let t=new Date(YEAR,0,2);t.getFullYear()===YEAR;t.setDate(t.getDate()+1)){
+  const p=new Date(t),n=new Date(t);p.setDate(p.getDate()-1);n.setDate(n.getDate()+1);
+  if(!holidays[key(t)]&&t.getDay()!==0&&base[key(p)]&&base[key(n)]) holidays[key(t)]="国民の休日";
+}
+/* 二十四節気（2027年・日本時間） */
+const sekki = {"1-5":"小寒","1-20":"大寒","2-4":"立春","2-19":"雨水","3-6":"啓蟄","3-21":"春分","4-5":"清明","4-20":"穀雨",
+  "5-6":"立夏","5-21":"小満","6-6":"芒種","6-21":"夏至","7-7":"小暑","7-23":"大暑","8-8":"立秋","8-23":"処暑",
+  "9-8":"白露","9-23":"秋分","10-8":"寒露","10-24":"霜降","11-8":"立冬","11-22":"小雪","12-7":"大雪","12-22":"冬至"};
+
+/* ---------- SVG 部品 ---------- */
+let uid=0;
+const R=(a,b)=>a+Math.random()*(b-a);
+function seeded(s){return function(){s=(s*9301+49297)%233280;return s/233280;};}
+let rnd=Math.random;
+const r=(a,b)=>a+rnd()*(b-a);
+
+function sky(top,bottom,band){
+  const id="g"+(++uid);
+  return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="${top}"/><stop offset="${band||.32}" stop-color="${bottom}"/><stop offset="1" stop-color="${bottom}"/></linearGradient></defs>
+    <rect width="400" height="300" fill="url(#${id})"/>`;
+}
+function kasumi(x,y,w,h,col,op){ // 霞
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h/2}" fill="${col}" opacity="${op??.85}"/>`;
+}
+function ground(y,col,line){
+  return `<path d="M0 ${y} Q100 ${y-6} 200 ${y} T400 ${y} V300 H0Z" fill="${col}"/>`+(line?`<path d="M0 ${y} Q100 ${y-6} 200 ${y} T400 ${y}" fill="none" stroke="${C.sumi}" stroke-width="1.6"/>`:"");
+}
+function seigaiha(y,col1,col2,h){ // 青海波
+  const id="p"+(++uid);
+  return `<defs><pattern id="${id}" width="24" height="12" patternUnits="userSpaceOnUse">
+    <rect width="24" height="12" fill="${col1}"/>
+    ${[0,24].map(cx=>[11,8,5,2].map((rr,i)=>`<circle cx="${cx}" cy="12" r="${rr}" fill="${i%2?col1:col2}" />`).join("")).join("")}
+    ${[11,8,5,2].map((rr,i)=>`<circle cx="12" cy="6" r="${rr}" fill="${i%2?col1:col2}"/>`).join("")}
+    ${[0,24].map(cx=>[11,8,5,2].map((rr,i)=>`<circle cx="${cx}" cy="12" r="${rr}" fill="none" />`).join("")).join("")}
+  </pattern></defs><rect x="0" y="${y}" width="400" height="${h||300-y}" fill="url(#${id})"/>
+  <line x1="0" y1="${y}" x2="400" y2="${y}" stroke="${C.sumi}" stroke-width="1.5"/>`;
+}
+function fuji(cx,base,w,h){
+  const L=cx-w/2,Rr=cx+w/2,top=base-h;
+  return `<path d="M${L} ${base} C${cx-w*.25} ${base-h*.35} ${cx-w*.1} ${top+4} ${cx-12} ${top} L${cx+12} ${top} C${cx+w*.1} ${top+4} ${cx+w*.25} ${base-h*.35} ${Rr} ${base}Z" fill="${C.ai}" stroke="${C.sumi}" stroke-width="1.5"/>
+  <path d="M${cx-12} ${top} L${cx+12} ${top} C${cx+20} ${top+12} ${cx+32} ${top+22} ${cx+40} ${top+34} L${cx+30} ${top+30} L${cx+22} ${top+38} L${cx+12} ${top+28} L${cx+2} ${top+40} L${cx-8} ${top+28} L${cx-18} ${top+38} L${cx-26} ${top+30} L${cx-38} ${top+34} C${cx-30} ${top+22} ${cx-20} ${top+12} ${cx-12} ${top}Z" fill="${C.gofun}" stroke="${C.sumi}" stroke-width="1.2"/>`;
+}
+function flower5(x,y,rad,col,ctr){
+  let s=`<g transform="translate(${x} ${y}) rotate(${r(0,72)})">`;
+  for(let i=0;i<5;i++){const a=i*72*Math.PI/180;s+=`<circle cx="${(Math.cos(a)*rad*.62).toFixed(1)}" cy="${(Math.sin(a)*rad*.62).toFixed(1)}" r="${(rad*.5).toFixed(1)}" fill="${col}" stroke="${C.sumi}" stroke-width=".6"/>`;}
+  return s+`<circle r="${(rad*.28).toFixed(1)}" fill="${ctr||C.kincha}"/></g>`;
+}
+function petal(x,y,rot,sz,col){
+  return `<path transform="translate(${x} ${y}) rotate(${rot}) scale(${sz})" d="M0 0 C-6 -5 -6 -13 -1 -17 L1 -14 L3 -17 C8 -13 7 -5 0 0Z" fill="${col}" stroke="${C.sumi}" stroke-width=".5"/>`;
+}
+function branch(d,w){return `<path d="${d}" fill="none" stroke="${C.sumi}" stroke-width="${w||7}" stroke-linecap="round" stroke-linejoin="round"/>`;}
+function maple(x,y,sz,rot,col){
+  let pts=[];for(let i=0;i<14;i++){const a=(-90+i*360/14)*Math.PI/180;const rr=(i%2?.42:1)*(i===7||i===6||i===8?.55:1)*sz;pts.push(`${(x+Math.cos(a)*rr).toFixed(1)},${(y+Math.sin(a)*rr).toFixed(1)}`);}
+  return `<g transform="rotate(${rot} ${x} ${y})"><polygon points="${pts.join(" ")}" fill="${col}" stroke="${C.sumi}" stroke-width=".7" stroke-linejoin="round"/><line x1="${x}" y1="${y}" x2="${x}" y2="${y+sz*.9}" stroke="${C.sumi}" stroke-width=".8"/></g>`;
+}
+function ginkgo(x,y,sz,rot){
+  return `<path transform="translate(${x} ${y}) rotate(${rot}) scale(${sz})" d="M0 0 L-1 -8 C-10 -10 -14 -18 -12 -22 C-6 -24 6 -24 12 -22 C14 -18 10 -10 1 -8 Z M0 -22 L0 -14" fill="#e3b437" stroke="${C.sumi}" stroke-width=".6"/>`;
+}
+function persimmon(x,y,rad){
+  return `<g><circle cx="${x}" cy="${y}" r="${rad}" fill="#e2702d" stroke="${C.sumi}" stroke-width="1"/>
+  <path d="M${x-rad*.6} ${y-rad*.8} L${x} ${y-rad*.5} L${x+rad*.6} ${y-rad*.85} L${x+rad*.2} ${y-rad*1.05} L${x} ${y-rad*1.3} L${x-rad*.25} ${y-rad*1.05}Z" fill="${C.matsu}" stroke="${C.sumi}" stroke-width=".6"/>
+  <circle cx="${x-rad*.35}" cy="${y-rad*.2}" r="${rad*.18}" fill="#f2a46a" opacity=".8"/></g>`;
+}
+function pine(x,y,s){ // 松の葉むら
+  let g=`<g transform="translate(${x} ${y}) scale(${s})">`;
+  g+=branch("M-10 120 C0 80 -20 50 10 20 C30 0 60 -5 90 -10",9);
+  [[0,10,46,18],[70,-14,52,18],[-30,48,40,15]].forEach(([cx,cy,rx,ry])=>{
+    g+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${C.matsu}" stroke="${C.sumi}" stroke-width="1.2"/>`;
+    for(let i=-rx+6;i<rx-4;i+=5) g+=`<line x1="${cx+i}" y1="${cy-ry*.6}" x2="${cx+i+3}" y2="${cy+ry*.5}" stroke="#2f4426" stroke-width=".8"/>`;
+  });
+  return g+`</g>`;
+}
+function rain(n,col,ang){let s="";for(let i=0;i<n;i++){const x=r(-40,420),y=r(-10,290),l=r(18,40);s+=`<line x1="${x}" y1="${y}" x2="${x+l*Math.tan((ang||12)*Math.PI/180)}" y2="${y+l}" stroke="${col}" stroke-width="1" opacity=".75"/>`;}return s;}
+function snow(n,maxY){let s="";for(let i=0;i<n;i++)s+=`<circle cx="${r(0,400)}" cy="${r(0,maxY||300)}" r="${r(1.2,3.6)}" fill="${C.gofun}" stroke="${C.sumi}" stroke-width=".3"/>`;return s;}
+function firework(x,y,rad,col){
+  let s=`<g>`;const n=28;
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2;const x2=x+Math.cos(a)*rad,y2=y+Math.sin(a)*rad;
+    s+=`<line x1="${x+Math.cos(a)*rad*.25}" y1="${y+Math.sin(a)*rad*.25}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="1.3" stroke-linecap="round"/><circle cx="${x2}" cy="${y2}" r="1.8" fill="${col}"/>`;}
+  return s+`<circle cx="${x}" cy="${y}" r="2.4" fill="${C.paper}"/></g>`;
+}
+function umbrella(x,y,s,col,rot){ // 和傘
+  let g=`<g transform="translate(${x} ${y}) rotate(${rot||0}) scale(${s})">`;
+  g+=`<line x1="0" y1="-4" x2="0" y2="120" stroke="${C.sumi}" stroke-width="3"/>`;
+  g+=`<path d="M-80 30 Q0 -40 80 30 Q60 24 40 32 Q20 24 0 32 Q-20 24 -40 32 Q-60 24 -80 30Z" fill="${col}" stroke="${C.sumi}" stroke-width="1.6"/>`;
+  for(let i=-3;i<=3;i++) g+=`<line x1="0" y1="-4" x2="${i*26}" y2="${30-Math.abs(i)*.5}" stroke="${C.sumi}" stroke-width=".8" opacity=".7"/>`;
+  g+=`<path d="M-30 10 Q0 -6 30 10" fill="none" stroke="${C.paper}" stroke-width="5" opacity=".7"/>`;
+  return g+`<circle cx="0" cy="-6" r="4" fill="${C.sumi}"/></g>`;
+}
+function hydrangea(x,y,rad,col,col2){
+  let s=`<circle cx="${x}" cy="${y}" r="${rad}" fill="${col2}" stroke="${C.sumi}" stroke-width="1"/>`;
+  for(let i=0;i<26;i++){const a=r(0,Math.PI*2),d=Math.sqrt(rnd())*rad*.82,px=x+Math.cos(a)*d,py=y+Math.sin(a)*d,q=rad*.18;
+    s+=`<g transform="translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${r(0,90).toFixed(0)})"><path d="M0 0 L${-q} ${-q} L0 ${-q*1.6} L${q} ${-q}Z M0 0 L${-q} ${q} L0 ${q*1.6} L${q} ${q}Z M0 0 L${-q} ${-q} L${-q*1.6} 0 L${-q} ${q}Z M0 0 L${q} ${-q} L${q*1.6} 0 L${q} ${q}Z" fill="${col}" stroke="${C.sumi}" stroke-width=".4"/></g>`;}
+  return s;
+}
+function leafPair(x,y,len,rot,col){return `<path transform="translate(${x} ${y}) rotate(${rot})" d="M0 0 C${len*.3} ${-len*.25} ${len*.7} ${-len*.25} ${len} 0 C${len*.7} ${len*.25} ${len*.3} ${len*.25} 0 0Z M0 0 L${len} 0" fill="${col}" stroke="${C.sumi}" stroke-width=".8"/>`;}
+function koi(x,y,len,col,belly,rot){ // 鯉のぼり
+  const h=len*.32;
+  let g=`<g transform="translate(${x} ${y}) rotate(${rot||0})">`;
+  g+=`<path d="M0 ${-h/2} C${len*.4} ${-h*.62} ${len*.75} ${-h*.5} ${len} ${-h*.62} L${len*.88} 0 L${len} ${h*.62} C${len*.75} ${h*.5} ${len*.4} ${h*.62} 0 ${h/2} Z" fill="${col}" stroke="${C.sumi}" stroke-width="1.2"/>`;
+  for(let i=0;i<4;i++)for(let j=-1;j<=1;j++) g+=`<path d="M${len*.28+i*len*.13} ${j*h*.28-h*.12} q${len*.06} ${h*.12} 0 ${h*.24}" fill="none" stroke="${belly}" stroke-width="1.2"/>`;
+  g+=`<circle cx="${len*.1}" cy="${-h*.08}" r="${h*.16}" fill="${C.gofun}" stroke="${C.sumi}" stroke-width="1"/><circle cx="${len*.1}" cy="${-h*.08}" r="${h*.07}" fill="${C.sumi}"/>`;
+  g+=`<ellipse cx="0" cy="0" rx="3" ry="${h/2}" fill="${C.kincha}" stroke="${C.sumi}" stroke-width="1"/>`;
+  return g+`</g>`;
+}
+function susuki(x,y,h,lean){
+  let s=`<path d="M${x} ${y} Q${x+lean*.3} ${y-h*.6} ${x+lean} ${y-h}" fill="none" stroke="#7a6a3a" stroke-width="1.4"/>`;
+  for(let i=0;i<9;i++){const t=.62+i*.04,px=x+lean*t*t*1.0,py=y-h*t;s+=`<path d="M${px} ${py} q${lean>0?10:-10} ${4+i} ${lean>0?18:-18} ${10+i}" fill="none" stroke="#cdb983" stroke-width="2" stroke-linecap="round" opacity=".9"/>`;}
+  s+=`<path d="M${x} ${y} q${-lean*.4} ${-h*.3} ${-lean*.6} ${-h*.45}" fill="none" stroke="${C.matsu}" stroke-width="1.6"/>`;
+  return s;
+}
+function bamboo(x,y,h){
+  let s=`<rect x="${x-5}" y="${y-h}" width="10" height="${h}" fill="#5f8a4a" stroke="${C.sumi}" stroke-width="1.2"/>`;
+  for(let k=y-30;k>y-h;k-=34) s+=`<line x1="${x-6}" y1="${k}" x2="${x+6}" y2="${k}" stroke="${C.sumi}" stroke-width="1.4"/>`;
+  return s;
+}
+function tanzaku(x,y,col,rot){return `<g transform="translate(${x} ${y}) rotate(${rot})"><line x1="0" y1="-8" x2="0" y2="0" stroke="${C.sumi}" stroke-width=".6"/><rect x="-4" y="0" width="8" height="26" fill="${col}" stroke="${C.sumi}" stroke-width=".7"/><line x1="0" y1="5" x2="0" y2="20" stroke="${C.sumi}" stroke-width=".7" stroke-dasharray="2 2"/></g>`;}
+function stars(n,maxY){let s="";for(let i=0;i<n;i++){const x=r(0,400),y=r(0,maxY);s+=`<circle cx="${x}" cy="${y}" r="${r(.5,1.6)}" fill="${C.paper}" opacity="${r(.5,1)}"/>`;}return s;}
+function moon(x,y,rad){return `<circle cx="${x}" cy="${y}" r="${rad+10}" fill="#f6e7b0" opacity=".25"/><circle cx="${x}" cy="${y}" r="${rad}" fill="#f4e3a6" stroke="${C.sumi}" stroke-width="1.2"/>`;}
+function dango(x,y){
+  return `<g transform="translate(${x} ${y})"><path d="M-26 0 L26 0 L20 14 L-20 14Z" fill="#b48a52" stroke="${C.sumi}" stroke-width="1"/><rect x="-30" y="-4" width="60" height="5" fill="#d8b47a" stroke="${C.sumi}" stroke-width="1"/>
+  ${[[-14,-12],[0,-12],[14,-12],[-7,-25],[7,-25],[0,-37]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="8" fill="${C.gofun}" stroke="${C.sumi}" stroke-width="1"/>`).join("")}</g>`;
+}
+function uchiwa(x,y,rot,s){
+  return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s||1})"><line x1="0" y1="0" x2="0" y2="30" stroke="${C.sumi}" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="0" cy="-16" rx="18" ry="17" fill="${C.paper}" stroke="${C.sumi}" stroke-width="1.2"/><circle cx="0" cy="-16" r="9" fill="${C.shu}"/>
+  <path d="M-18 -16 Q0 -8 18 -16" fill="none" stroke="${C.ai}" stroke-width="3"/></g>`;
+}
+function bird(x,y,s,flip){ // 鶯
+  return `<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})"><ellipse cx="0" cy="0" rx="12" ry="8" fill="#8d9a4a" stroke="${C.sumi}" stroke-width="1"/>
+  <circle cx="10" cy="-5" r="6" fill="#8d9a4a" stroke="${C.sumi}" stroke-width="1"/><path d="M15 -5 L20 -4 L15 -3Z" fill="${C.sumi}"/><circle cx="11" cy="-6" r="1.2" fill="${C.sumi}"/>
+  <path d="M-10 -2 L-22 -6 L-20 2Z" fill="#6f7a38" stroke="${C.sumi}" stroke-width=".8"/><path d="M-4 -3 Q2 2 6 -1" fill="none" stroke="#5c662d" stroke-width="1"/></g>`;
+}
+function butterfly(x,y,s,col){return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 C-8 -14 -18 -8 -14 0 C-18 8 -8 12 0 2 C8 12 18 8 14 0 C18 -8 8 -14 0 0Z" fill="${col}" stroke="${C.sumi}" stroke-width=".8"/><line x1="0" y1="-4" x2="0" y2="6" stroke="${C.sumi}" stroke-width="1.4"/></g>`;}
+function iris(x,y,h){ // 杜若
+  let s=`<path d="M${x} ${y} L${x+2} ${y-h}" stroke="${C.matsu}" stroke-width="2"/>`;
+  s+=`<path d="M${x-6} ${y} Q${x-10} ${y-h*.6} ${x-18} ${y-h*.85} Q${x-6} ${y-h*.5} ${x-2} ${y}Z" fill="${C.matsu}" stroke="${C.sumi}" stroke-width=".7"/>`;
+  s+=`<path d="M${x+6} ${y} Q${x+12} ${y-h*.5} ${x+20} ${y-h*.7} Q${x+8} ${y-h*.4} ${x+2} ${y}Z" fill="${C.matsu}" stroke="${C.sumi}" stroke-width=".7"/>`;
+  const fx=x+2,fy=y-h;
+  s+=`<path d="M${fx} ${fy} C${fx-14} ${fy-2} ${fx-14} ${fy+12} ${fx-4} ${fy+10}Z M${fx} ${fy} C${fx+14} ${fy-2} ${fx+14} ${fy+12} ${fx+4} ${fy+10}Z M${fx} ${fy} C${fx-6} ${fy-12} ${fx} ${fy-20} ${fx+2} ${fy-18} C${fx+6} ${fy-14} ${fx+4} ${fy-6} ${fx} ${fy}Z" fill="#4b3d8f" stroke="${C.sumi}" stroke-width=".7"/>`;
+  return s+`<path d="M${fx-6} ${fy+4} l3 2" stroke="${C.paper}" stroke-width="1.5"/>`;
+}
+
+/* ---------- 猫 ---------- */
+const COATS = {
+  mike:{base:C.gofun,patches:[[C.orange,-20,-142,17],[C.sumi,20,-148,14],[C.orange,-34,-58,24],[C.sumi,30,-30,18],[C.orange,10,-80,10]],tail:C.orange,eye:"#c9a227"},
+  hachiware:{base:C.sumi,white:true,tail:C.sumi,eye:"#d9c23a"},
+  shiro:{base:C.gofun,tail:C.gofun,eye:"#7fb0c9"},
+  tora:{base:C.orange,stripes:"#9c561f",tail:C.orange,eye:"#9fae3a"},
+  saba:{base:C.grey,stripes:"#474b51",tail:C.grey,eye:"#b8b33a"},
+  kuro:{base:"#2b2624",tail:"#2b2624",eye:"#e1b93b",dark:true},
+};
+function face(coat,lookUp){
+  const dark=coat.dark||coat.base===C.sumi;
+  const fe=lookUp?-4:0;
+  const line=dark?"#9a8f86":C.sumi;
+  let s="";
+  // eyes
+  [-14,14].forEach(ex=>{
+    s+=`<path d="M${ex-8} ${-124+fe} Q${ex} ${-133+fe} ${ex+8} ${-124+fe} Q${ex} ${-117+fe} ${ex-8} ${-124+fe}Z" fill="${coat.eye}" stroke="${C.sumi}" stroke-width="1.3"/>
+          <ellipse cx="${ex}" cy="${-125+fe}" rx="1.6" ry="${lookUp?3.4:4.2}" fill="${C.sumi}"/>`;
+  });
+  s+=`<path d="M-3.5 -111 L3.5 -111 L0 -107Z" fill="#d98a8a" stroke="${C.sumi}" stroke-width=".7"/>`;
+  s+=`<path d="M0 -107 Q-3 -102 -8 -104 M0 -107 Q3 -102 8 -104" fill="none" stroke="${line}" stroke-width="1.1"/>`;
+  const wc=dark?"#e9e1d2":C.sumi;
+  [[-1,0],[1,0]].forEach(([sg])=>{
+    s+=`<path d="M${sg*10} -109 L${sg*44} -114 M${sg*10} -107 L${sg*45} -105 M${sg*10} -105 L${sg*42} -96" stroke="${wc}" stroke-width=".7" fill="none"/>`;
+  });
+  return s;
+}
+const HEAD = "M-38 -116 C-41 -132 -34 -146 -24 -152 L-28 -178 L-6 -160 C-2 -161 2 -161 6 -160 L28 -178 L24 -152 C34 -146 41 -132 38 -116 C34 -100 18 -94 0 -94 C-18 -94 -34 -100 -38 -116Z";
+const EARS_IN = "M-24 -154 L-26 -171 L-12 -159Z M24 -154 L26 -171 L12 -159Z";
+
+function cat(o){ // o: {x,y,s,coat,pose:'sit'|'loaf',flip,lookUp}
+  const coat=COATS[o.coat]; const id="c"+(++uid);
+  const dark=coat.dark||coat.base===C.sumi;
+  const pose=o.pose||"sit";
+  let body,headT,tail,extra="";
+  if(pose==="sit"){
+    body="M-46 0 C-60 -40 -52 -88 -12 -104 L12 -104 C40 -96 54 -56 46 0Z";
+    headT="";
+    tail=`M40 -6 C74 -4 88 -26 78 -48 C72 -60 82 -72 92 -64`;
+    extra=`<path d="M-8 -48 C-10 -30 -10 -12 -8 0 M8 -48 C10 -30 10 -12 8 0" fill="none" stroke="${dark?"#77706a":C.sumi}" stroke-width="1.3"/>
+      <path d="M-22 0 q4 -6 8 0 M-14 0 q4 -6 8 0 M8 0 q4 -6 8 0 M16 0 q4 -6 8 0" fill="none" stroke="${dark?"#77706a":C.sumi}" stroke-width="1"/>`;
+  }else{
+    body="M-84 0 C-96 -34 -60 -64 -10 -64 C30 -64 60 -48 62 -20 C62 -8 58 0 50 0Z";
+    headT=`translate(40 54) scale(.92)`;
+    tail=`M-82 -4 C-70 10 -20 12 16 4`;
+    extra=`<path d="M20 0 q8 -8 18 -2 q4 2 2 2 M36 0 q8 -8 18 -2" fill="none" stroke="${dark?"#77706a":C.sumi}" stroke-width="1.2"/>`;
+  }
+  let pattern="";
+  if(coat.patches) pattern+=coat.patches.map(([c,px,py,pr])=>`<ellipse cx="${pose==="loaf"?px*1.5:px}" cy="${pose==="loaf"&&py>-100?py*.6:py}" rx="${pr*1.2}" ry="${pr}" fill="${c}" transform="${pose==="loaf"&&py<=-100?headT:""}"/>`).join("");
+  if(coat.stripes){
+    const st=coat.stripes;
+    if(pose==="sit") for(let i=0;i<6;i++) pattern+=`<path d="M-60 ${-90+i*16} q20 8 34 2 M60 ${-88+i*16} q-20 8 -34 2" stroke="${st}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+    else for(let i=0;i<7;i++) pattern+=`<path d="M${-74+i*18} -70 q-6 30 4 56" stroke="${st}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+    pattern+=`<g transform="${headT}"><path d="M-6 -158 l2 14 M0 -160 l0 16 M6 -158 l-2 14 M-38 -126 l12 2 M-38 -118 l12 0 M38 -126 l-12 2 M38 -118 l-12 0" stroke="${st}" stroke-width="3" stroke-linecap="round"/></g>`;
+  }
+  if(coat.white){
+    pattern+=`<g transform="${headT}"><path d="M0 -150 C-6 -134 -20 -126 -40 -116 L-40 -90 L40 -90 L40 -116 C20 -126 6 -134 0 -150Z" fill="${C.gofun}"/></g>`;
+    if(pose==="sit") pattern+=`<path d="M-16 -104 C-26 -70 -26 -20 -26 0 L26 0 C26 -20 26 -70 16 -104Z" fill="${C.gofun}"/>`;
+    else pattern+=`<path d="M10 0 C10 -20 30 -40 50 -40 L70 0Z" fill="${C.gofun}"/>`;
+  }
+  const outline=`stroke="${C.sumi}" stroke-width="2" stroke-linejoin="round"`;
+  const tailCol = coat.tail;
+  let tailStripes="";
+  if(coat.stripes) tailStripes=`<path d="${tail}" fill="none" stroke="${coat.stripes}" stroke-width="10" stroke-dasharray="5 9"/>`;
+  if(o.coat==="hachiware") tailStripes=`<path d="${tail}" fill="none" stroke="${C.gofun}" stroke-width="10" stroke-dasharray="0 70 30 200"/>`;
+  return `<g transform="translate(${o.x} ${o.y}) scale(${o.flip?-o.s:o.s} ${o.s})">
+    <defs><clipPath id="${id}"><path d="${body}"/><path d="${HEAD}" transform="${headT}"/></clipPath></defs>
+    <ellipse cx="${pose==="sit"?0:-10}" cy="2" rx="${pose==="sit"?58:92}" ry="6" fill="${C.sumi}" opacity=".18"/>
+    <path d="${tail}" fill="none" stroke="${C.sumi}" stroke-width="14" stroke-linecap="round"/>
+    <path d="${tail}" fill="none" stroke="${tailCol}" stroke-width="10" stroke-linecap="round"/>${tailStripes}
+    <path d="${body}" fill="${coat.base}" ${outline}/>
+    <path d="${HEAD}" transform="${headT}" fill="${coat.base}" ${outline}/>
+    <g clip-path="url(#${id})">${pattern}</g>
+    <path d="${body}" fill="none" ${outline}/>
+    <g transform="${headT}"><path d="${HEAD}" fill="none" ${outline}/>
+      <path d="${EARS_IN}" fill="#d99a9a" opacity="${dark?.6:.9}"/>
+      <g transform="${o.flip?"scale(-1 1)":""}">${face(coat,o.lookUp)}</g></g>
+    ${extra}
+    ${o.snowCap?`<g transform="${headT}"><path d="M-30 -150 C-20 -162 20 -162 30 -150 C20 -146 -20 -146 -30 -150Z" fill="${C.gofun}" stroke="${C.sumi}" stroke-width=".8"/></g>`:""}
+  </g>`;
+}
+
+/* ---------- 十二景 ---------- */
+const MONTHS = [
+ {jp:"睦月",en:"January",title:"初富士猫",seal:"福招",draw(){return sky("#c96a4a",C.washi,.36)+fuji(140,212,250,120)+`<circle cx="300" cy="74" r="30" fill="${C.shu}"/>`
+   +kasumi(-20,150,200,16,"#f2e2c0")+kasumi(220,120,220,14,"#f2e2c0")+seigaiha(212,C.ai,C.aiSoft,90)
+   +pine(-10,150,.7)+`<path d="M220 300 L220 250 Q300 240 400 250 V300Z" fill="#a98a5a" stroke="${C.sumi}" stroke-width="1.5"/>`
+   +cat({x:300,y:262,s:.78,coat:"mike"});}},
+ {jp:"如月",en:"February",title:"梅見猫",seal:"春告",draw(){let s=sky("#9fb59a",C.washi,.4)+kasumi(30,200,180,14,"#f3e8cf")+ground(256,"#cdbb8f",true);
+   s+=branch("M-10 40 C60 60 90 30 140 50 C170 60 190 40 230 46",8)+branch("M90 44 C100 80 80 100 96 130",5)+branch("M160 52 C180 30 200 20 220 0",4);
+   [[40,48],[70,58],[110,38],[136,52],[176,44],[212,44],[96,90],[88,118],[200,16],[60,40],[150,62],[190,28]].forEach(([x,y])=>s+=flower5(x,y,8,y%2?C.gofun:"#d8576b",y%2?C.kincha:"#f6d27a"));
+   s+=bird(186,78,1.1,false); return s+cat({x:250,y:262,s:.82,coat:"hachiware",lookUp:true});}},
+ {jp:"弥生",en:"March",title:"桃花猫",seal:"雛",draw(){let s=sky("#e9b7a8",C.washi,.35)+kasumi(-20,90,180,14,"#f6ead4")+kasumi(240,150,200,14,"#f6ead4")+ground(250,"#a9b878",true);
+   s+=branch("M400 20 C340 40 320 60 270 70 C240 76 220 100 200 96",8)+branch("M320 50 C310 80 330 100 320 130",5);
+   [[380,26],[350,38],[320,56],[290,66],[260,74],[230,88],[204,94],[316,84],[326,110],[318,126],[300,58],[340,46]].forEach(([x,y])=>s+=flower5(x,y,9,C.peach,"#f3d36f"));
+   s+=butterfly(120,120,1.1,"#f3d36f")+butterfly(80,160,.8,C.gofun);
+   return s+cat({x:200,y:256,s:.82,coat:"shiro",pose:"loaf"});}},
+ {jp:"卯月",en:"April",title:"花見猫",seal:"花",draw(){let s=sky("#e8a9b0",C.washi,.42)+kasumi(-30,110,250,18,"#f8e9e0")+ground(246,"#9cae6a",true);
+   s+=branch("M-10 0 C40 30 60 50 120 54 C160 56 190 80 230 74",9)+branch("M70 40 C60 70 70 90 60 110",5);
+   for(let i=0;i<34;i++) s+=flower5(r(0,240),r(0,100),r(6,9),"#f6c9cf","#c94b5c");
+   for(let i=0;i<22;i++) s+=petal(r(0,400),r(100,290),r(0,360),r(.5,.8),"#f3c0c6");
+   return s+`<rect x="40" y="246" width="140" height="10" fill="${C.shu}" stroke="${C.sumi}" stroke-width="1"/>`+cat({x:250,y:254,s:.86,coat:"tora",pose:"loaf",flip:true});}},
+ {jp:"皐月",en:"May",title:"鯉幟猫",seal:"端午",draw(){let s=sky(C.aiSoft,"#e8e6d0",.5)+kasumi(180,40,240,14,"#f3efdd")+ground(258,"#7f9e5c",true);
+   s+=`<line x1="60" y1="20" x2="60" y2="270" stroke="${C.sumi}" stroke-width="5"/><circle cx="60" cy="16" r="6" fill="${C.kincha}" stroke="${C.sumi}"/>`;
+   s+=koi(62,46,150,C.sumi,"#6b6b6b",6)+koi(62,90,128,C.shu,"#f0b37e",4)+koi(62,128,104,C.ai,C.aiSoft,8);
+   [300,330,350,372].forEach((x,i)=>s+=iris(x,268,40+i%2*10));
+   return s+cat({x:200,y:264,s:.8,coat:"saba",lookUp:true,flip:true});}},
+ {jp:"水無月",en:"June",title:"雨宿猫",seal:"梅雨",draw(){let s=sky("#56677a","#cfd3c8",.5)+ground(256,"#77866a",true);
+   s+=hydrangea(54,232,34,"#7b8ccf","#596aa8")+hydrangea(110,250,26,"#b08ad1","#8a63ad")+hydrangea(350,236,32,"#88a9d6","#5f80b3");
+   s+=leafPair(30,262,40,-30,C.matsu)+leafPair(340,268,40,200,C.matsu);
+   s+=umbrella(232,118,1,C.shu,-12);
+   s+=rain(120,"#3a4a5e",14);
+   return s+cat({x:226,y:264,s:.8,coat:"kuro"});}},
+ {jp:"文月",en:"July",title:"七夕猫",seal:"星",draw(){let s=sky(C.night,"#2a3f66",.7)+stars(120,240);
+   s+=`<path d="M-20 120 C80 60 200 120 420 20" stroke="#cbd3e6" stroke-width="40" opacity=".18" fill="none"/>`;
+   for(let i=0;i<60;i++){const t=rnd();s+=`<circle cx="${-20+t*440}" cy="${120-80*t+r(-18,18)+Math.sin(t*6)*14}" r="${r(.6,1.8)}" fill="#fff"/>`;}
+   s+=bamboo(70,280,250)+branch("M70 80 C100 70 130 76 150 60",3)+branch("M70 140 C100 136 130 150 160 140",3);
+   [[100,74,C.shu],[130,74,"#e3b437"],[150,62,"#7b8ccf"],[96,138,"#d38bb4"],[126,146,C.gofun],[156,142,"#86b06a"]].forEach(([x,y,c])=>s+=tanzaku(x,y,c,r(-8,8)));
+   s+=`<path d="M0 270 Q200 262 400 270 V300 H0Z" fill="#1b2944" stroke="${C.sumi}" stroke-width="1.5"/>`;
+   return s+cat({x:270,y:272,s:.82,coat:"shiro",lookUp:true});}},
+ {jp:"葉月",en:"August",title:"花火猫",seal:"夏",draw(){let s=sky(C.night,"#22365a",.8)+stars(40,160);
+   s+=firework(110,80,52,"#e8c45a")+firework(270,60,40,"#e6857a")+firework(330,130,30,"#9cc7e0")+firework(190,140,24,C.gofun);
+   s+=`<rect x="0" y="210" width="400" height="90" fill="#1d3b63"/>`;
+   for(let i=0;i<30;i++){const x=r(0,400),y=r(215,295);s+=`<line x1="${x}" y1="${y}" x2="${x+r(10,30)}" y2="${y}" stroke="${["#e8c45a","#e6857a","#9cc7e0"][i%3]}" stroke-width="1.2" opacity=".6"/>`;}
+   s+=`<path d="M200 300 L200 246 L400 238 L400 300Z" fill="#7a5b3a" stroke="${C.sumi}" stroke-width="1.5"/>`;
+   for(let x=210;x<400;x+=24) s+=`<line x1="${x}" y1="246" x2="${x}" y2="300" stroke="${C.sumi}" stroke-width=".8"/>`;
+   s+=`<path d="M200 246 L400 238" stroke="${C.sumi}" stroke-width="3"/>`;
+   return s+cat({x:290,y:248,s:.78,coat:"mike",lookUp:true})+uchiwa(360,232,24,.9);}},
+ {jp:"長月",en:"September",title:"月見猫",seal:"名月",draw(){let s=sky("#2b3a5c","#7f8fa6",.9)+moon(270,90,46)+kasumi(150,120,260,12,"#c6cbd6",.5);
+   s+=ground(250,"#5d6046",true);
+   [[30,260,150,40],[60,262,130,26],[350,258,160,-36],[372,262,130,-20],[96,262,110,30]].forEach(a=>s+=susuki(...a));
+   s+=dango(84,250);
+   return s+cat({x:240,y:254,s:.84,coat:"saba",pose:"loaf",lookUp:true});}},
+ {jp:"神無月",en:"October",title:"紅葉猫",seal:"錦",draw(){let s=sky("#d27b4a",C.washi,.4)+kasumi(-20,130,240,16,"#f4e3c6")+ground(256,"#b7864a",true);
+   s+=branch("M410 0 C360 30 330 30 290 60 C260 80 230 74 200 90",8)+branch("M330 34 C340 60 330 80 344 100",4);
+   for(let i=0;i<22;i++) s+=maple(r(190,400),r(0,110),r(10,16),r(-30,30),["#c4432b","#d9662f","#b8343a","#e09a2a"][i%4]);
+   for(let i=0;i<12;i++) s+=maple(r(0,400),r(120,290),r(7,11),r(0,360),["#c4432b","#d9662f","#e09a2a"][i%3]);
+   s+=`<path d="M0 270 Q120 262 220 272 T400 266 V300 H0Z" fill="${C.ai}" opacity=".9"/>`;
+   return s+cat({x:130,y:258,s:.82,coat:"tora"});}},
+ {jp:"霜月",en:"November",title:"柿見猫",seal:"実",draw(){let s=sky("#c7a560",C.washi,.4)+ground(254,"#a99760",true);
+   s+=branch("M-10 30 C40 40 70 30 110 60 C140 80 170 70 200 84",9)+branch("M70 40 C80 70 70 90 84 110",4)+branch("M140 74 C150 100 140 120 150 140",3);
+   s+=leafPair(30,40,30,40,C.matsu)+leafPair(110,62,28,-20,"#8a6a2a")+leafPair(170,76,30,30,C.matsu);
+   [[50,58,14],[84,116,15],[120,80,13],[150,146,14],[190,96,13]].forEach(([x,y,rr])=>s+=`<line x1="${x}" y1="${y-rr-8}" x2="${x}" y2="${y-rr}" stroke="${C.sumi}" stroke-width="2"/>`+persimmon(x,y,rr));
+   for(let i=0;i<18;i++) s+=ginkgo(r(200,400),r(30,290),r(.7,1.1),r(0,360));
+   s+=persimmon(320,248,13)+persimmon(344,252,12);
+   return s+cat({x:240,y:256,s:.82,coat:"hachiware",pose:"loaf"});}},
+ {jp:"師走",en:"December",title:"雪見猫",seal:"雪",draw(){let s=sky("#4b5a72","#d8d6cc",.6)+kasumi(-20,120,220,14,"#ece9de",.6);
+   s+=pine(250,110,.9);
+   s+=`<path d="M220 112 C240 100 290 98 320 108 M290 84 C310 74 350 76 366 88" stroke="${C.gofun}" stroke-width="8" stroke-linecap="round" fill="none"/>`;
+   s+=`<path d="M0 248 Q100 236 200 246 T400 242 V300 H0Z" fill="${C.gofun}" stroke="${C.sumi}" stroke-width="1.5"/>`;
+   s+=`<g><rect x="40" y="200" width="16" height="48" fill="#7f7a70" stroke="${C.sumi}"/><path d="M24 200 L72 200 L60 186 L36 186Z" fill="#7f7a70" stroke="${C.sumi}"/><path d="M22 200 Q48 188 74 200 Q48 196 22 200Z" fill="${C.gofun}" stroke="${C.sumi}" stroke-width=".8"/><rect x="42" y="212" width="12" height="10" fill="#f0c766" stroke="${C.sumi}" stroke-width=".8"/></g>`;
+   s+=snow(130,300);
+   return s+cat({x:180,y:252,s:.82,coat:"kuro",snowCap:true});}},
+];
+
+/* ---------- 描画 ---------- */
+const WD=["日","月","火","水","木","金","土"];
+const root=document.getElementById("months");
+MONTHS.forEach((m,i)=>{
+  rnd=seeded(1000+i*77);
+  const first=new Date(YEAR,i,1), days=new Date(YEAR,i+1,0).getDate(), start=first.getDay();
+  const sk=Object.entries(sekki).filter(([k])=>+k.split("-")[0]===i+1).map(([k,v])=>`<span>${v} ${k.replace("-","/")}</span>`).join("");
+  let rows="",cell=0,row="";
+  for(let e=0;e<start;e++){row+=`<td class="empty"></td>`;cell++;}
+  for(let d=1;d<=days;d++){
+    const k=`${i+1}-${d}`,wd=(start+d-1)%7,h=holidays[k],s=sekki[k];
+    const cls=[wd===0?"sun":"",wd===6?"sat":"",h?"hol":""].join(" ").trim();
+    row+=`<td class="${cls}"><span class="d">${d}</span>${h?`<span class="h">${h}</span>`:""}${s&&!h?`<span class="s">${s}</span>`:""}</td>`;
+    cell++; if(cell%7===0){rows+=`<tr>${row}</tr>`;row="";}
+  }
+  if(row){while(cell%7){row+=`<td class="empty"></td>`;cell++;} rows+=`<tr>${row}</tr>`;}
+  const art=document.createElement("article");art.className="month";art.id="m"+(i+1);
+  art.innerHTML=`<div class="plate">
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${m.jp}：${m.title}">${m.draw()}</svg>
+      <div class="cartouche"><span class="ttl">${m.title}</span><span class="series">浮世猫十二景</span></div>
+      <div class="seal">${m.seal}</div>
+    </div>
+    <div class="cal">
+      <div class="mhead"><span class="mnum">${i+1}</span><span class="mname"><b>${m.jp}</b><span>${m.en} ${YEAR}</span></span><span class="sekki">${sk}</span></div>
+      <table><thead><tr>${WD.map((w,j)=>`<th class="${j===0?"sun":j===6?"sat":""}">${w}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>
+    </div>`;
+  root.appendChild(art);
+});
+})();
+</script>
+</body>
+</html>
