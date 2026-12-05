@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ピックルボールパドル売れ筋5ジャンル</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;700;800&family=Archivo+Black&family=Playfair+Display:ital,wght@1,700&display=swap">
+<style>
+/* VOICE: 明るく実用的な市場リサーチ。売り手がすぐ動ける具体性。
+   IDEA: ピックルボールのコート。ジャンルごとのパドルが「商品棚」に並ぶ。
+   PICTURE: 5本の自作パドルモックアップ（各ジャンルの柄をSVGで描画）。
+   COLOUR and TYPE: コートの青緑が主、白ライン、ボールのオプティックイエローを差し色。M PLUS 1p＋Archivo Black。
+   LAYOUT: 冒頭バンドに5本のパドル列、続いてジャンル別カード、比較表、出品のコツ、出典。 */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1a1f);--ink:light-dark(#0f2228,#e8f1f2);--mut:light-dark(#4a6168,#9db4b9);
+--court:light-dark(#1d6f86,#14505f);--court2:light-dark(#2a8a6a,#1d5e49);--ball:#d9f03c;--line:light-dark(#dfe8ea,#1f3238);--card:light-dark(#f4f8f8,#12252b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "M PLUS 1p","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:800;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px)}h2{font-size:clamp(24px,3vw,34px);margin-bottom:12px}h3{font-size:22px}
+.hero{background:var(--court);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent calc(50% - 2px),rgba(255,255,255,.22) calc(50% - 2px),rgba(255,255,255,.22) calc(50% + 2px),transparent calc(50% + 2px)),linear-gradient(0deg,transparent 72%,rgba(255,255,255,.22) 72%,rgba(255,255,255,.22) calc(72% + 4px),transparent calc(72% + 4px));pointer-events:none}
+.hero .wrap{position:relative}
+.lead{max-width:62ch;font-size:17px;margin:14px 0 0;opacity:.95}
+.shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,2vw,28px);margin-top:28px;align-items:end}
+.shelf a{color:#fff;text-decoration:none;text-align:center;font-weight:700;font-size:15px;border-radius:14px;padding:6px 4px}
+.shelf a:focus-visible{outline:3px solid var(--ball)}
+.shelf svg{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 14px rgba(0,0,0,.28));transition:transform .3s}
+.shelf a:hover svg{transform:translateY(-6px) rotate(-3deg)}
+@media(prefers-reduced-motion:reduce){.shelf svg{transition:none}}
+.rank{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ball);color:#0f2228;font:16px "Archivo Black",sans-serif;margin-bottom:4px}
+.note{font-size:13px;color:var(--mut)}
+.hero .note{color:#d7eef2}
+.g{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(18px,3vw,40px);padding:clamp(22px,3vw,36px) 0;border-top:1px solid var(--line);scroll-margin-top:20px}
+.g svg{width:100%;max-width:220px;height:auto;filter:drop-shadow(0 8px 12px rgba(0,0,0,.18))}
+.g .why{font-size:17px;margin:8px 0 14px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
+.facts div{background:var(--card);border-radius:10px;padding:12px 14px}
+.facts b{display:block;font-size:13px;color:var(--mut);font-weight:700}
+.sw{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:3px;border:1px solid rgba(0,0,0,.15)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut)}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.tips div{border-left:4px solid var(--ball);padding:4px 0 4px 14px}
+.tips b{display:block;font-size:17px;margin-bottom:4px}
+.court2{background:var(--court2);color:#fff}
+.court2 .tips div{border-color:var(--ball)}
+.src a{color:inherit;overflow-wrap:anywhere}
+.src li{margin:4px 0}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin-top:22px}
+.scroll a{flex:none;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:8px 14px;font-size:14px;text-decoration:none;min-height:44px;display:flex;align-items:center}
+@media(max-width:900px){.tips{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ .shelf{grid-template-columns:repeat(3,minmax(0,1fr))}.shelf a:nth-child(n+4){grid-column:span 1}
+ .g{grid-template-columns:minmax(0,1fr)}.g svg{max-width:150px}.facts{grid-template-columns:minmax(0,1fr)}
+ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:700}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<!-- 共通パドル形状と各ジャンルの柄 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <clipPath id="face"><rect x="12" y="8" width="176" height="226" rx="62"/></clipPath>
+  <g id="handle">
+   <rect x="80" y="226" width="40" height="88" rx="10" fill="#1c1c1c"/>
+   <g stroke="#3a3a3a" stroke-width="3"><path d="M82 248h36M82 262h36M82 276h36M82 290h36"/></g>
+   <rect x="76" y="304" width="48" height="12" rx="6" fill="#111"/>
+  </g>
+  <rect id="edge" x="12" y="8" width="176" height="226" rx="62" fill="none" stroke="#1c1c1c" stroke-width="6"/>
+  <g id="petal"><ellipse cx="0" cy="-13" rx="7" ry="13"/></g>
+  <g id="flower" fill="none" stroke="#2f4a3a" stroke-width="2.2">
+   <use href="#petal"/><use href="#petal" transform="rotate(60)"/><use href="#petal" transform="rotate(120)"/>
+   <use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(240)"/><use href="#petal" transform="rotate(300)"/>
+   <circle r="5" fill="#e8a33c" stroke="none"/>
+  </g>
+ </defs>
+</svg>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="p1"><!-- レトロ70s -->
+ <g clip-path="url(#face)">
+  <rect width="200" height="240" fill="#f6e7cc"/>
+  <g transform="translate(100 165)">
+   <circle r="104" fill="#7a3e1d"/><circle r="88" fill="#c8571f"/><circle r="70" fill="#e98a2a"/><circle r="52" fill="#f2b33d"/><circle r="34" fill="#f7d36b"/>
+  </g>
+  <rect y="162" width="200" height="90" fill="#f6e7cc"/>
+  <g fill="none" stroke-width="9"><path d="M0 180q25-12 50 0t50 0 50 0 50 0" stroke="#7a3e1d"/><path d="M0 198q25-12 50 0t50 0 50 0 50 0" stroke="#c8571f"/><path d="M0 216q25-12 50 0t50 0 50 0 50 0" stroke="#e98a2a"/></g>
+  <text x="100" y="50" text-anchor="middle" font-family="Archivo Black" font-size="26" fill="#7a3e1d" letter-spacing="1">DINK</text>
+ </g>
+</g></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="p2"><!-- おもしろ文字 -->
+ <g clip-path="url(#face)">
+  <rect width="200" height="240" fill="#d9f03c"/>
+  <g font-family="Archivo Black" text-anchor="middle" fill="#14232a">
+   <text x="100" y="78" font-size="27">KITCHEN</text>
+   <text x="100" y="118" font-size="30">QUEEN</text>
+  </g>
+  <rect x="34" y="134" width="132" height="4" fill="#14232a"/>
+  <text x="100" y="166" text-anchor="middle" font-family="M PLUS 1p" font-weight="800" font-size="17" fill="#14232a">EST. ________</text>
+  <circle cx="100" cy="204" r="16" fill="#fff" stroke="#14232a" stroke-width="3"/>
+  <g fill="#14232a"><circle cx="94" cy="198" r="2.5"/><circle cx="106" cy="200" r="2.5"/><circle cx="98" cy="211" r="2.5"/><circle cx="108" cy="210" r="2.5"/></g>
+ </g>
+</g></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="p3"><!-- プレッピー＆モノグラム -->
+ <g clip-path="url(#face)">
+  <rect width="200" height="240" fill="#f7b8c8"/>
+  <g fill="#fbd7e0"><rect x="0" width="22" height="240"/><rect x="44" width="22" height="240"/><rect x="88" width="22" height="240"/><rect x="132" width="22" height="240"/><rect x="176" width="22" height="240"/></g>
+  <circle cx="100" cy="118" r="56" fill="#fff" stroke="#2e7d4f" stroke-width="5"/>
+  <circle cx="100" cy="118" r="47" fill="none" stroke="#2e7d4f" stroke-width="1.5" stroke-dasharray="3 4"/>
+  <text x="100" y="140" text-anchor="middle" font-family="Playfair Display" font-style="italic" font-weight="700" font-size="60" fill="#2e7d4f">K</text>
+  <path d="M82 192q18-14 18 0q0-14 18 0q-18 14-18 0q0 14-18 0z" fill="#2e7d4f"/>
+ </g>
+</g></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="p4"><!-- フローラル＆ボタニカル -->
+ <g clip-path="url(#face)">
+  <rect width="200" height="240" fill="#cfdcc4"/>
+  <g stroke="#2f4a3a" stroke-width="2" fill="none"><path d="M40 240c10-60 0-110 20-150M110 240c-6-50 10-90 0-130M160 240c4-40-12-80 0-120"/><path d="M52 160q-22-8-24-26q20 4 24 26M104 170q22-10 26-30q-22 6-26 30M162 180q-20-6-22-24q18 2 22 24"/></g>
+  <use href="#flower" transform="translate(60 88)"/><use href="#flower" transform="translate(112 106) scale(1.2)"/><use href="#flower" transform="translate(160 118) scale(.85)"/>
+  <use href="#flower" transform="translate(48 196) scale(.7)"/><use href="#flower" transform="translate(140 50) scale(.75)"/>
+ </g>
+</g></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="p5"><!-- アブストラクト＆幾何学 -->
+ <g clip-path="url(#face)">
+  <rect width="200" height="240" fill="#1f3550"/>
+  <circle cx="58" cy="70" r="44" fill="#e86f4c"/>
+  <rect x="104" y="40" width="80" height="80" fill="#f2c94c" transform="rotate(12 144 80)"/>
+  <path d="M20 230 L90 120 L160 230z" fill="#5fb3a8"/>
+  <path d="M120 160q15-20 30 0t30 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  <g fill="#fff"><circle cx="40" cy="150" r="4"/><circle cx="56" cy="150" r="4"/><circle cx="40" cy="166" r="4"/><circle cx="56" cy="166" r="4"/></g>
+  <path d="M100 0 A60 60 0 0 0 100 0" />
+  <circle cx="170" cy="200" r="18" fill="none" stroke="#f2c94c" stroke-width="6"/>
+ </g>
+</g></defs></svg>
+
+<header class="band hero">
+ <div class="wrap">
+  <h1>Zazzleで売れているピックルボールパドル柄、5つのジャンル</h1>
+  <p class="lead">Zazzleの人気順の一覧ページ、Etsy、POD業者のガイドを横断して見ると、上位に繰り返し出てくるのはこの5つです。共通するのは「名前を入れられる」「プレゼントにしやすい」こと。</p>
+  <nav class="shelf" id="shelf" aria-label="ジャンル一覧"></nav>
+  <p class="note">パドルのイラストは、各ジャンルの特徴を説明するために新しく描いたイメージです（他の出品者の商品画像ではありません）。2026年12月時点の調査。</p>
+  <nav class="scroll" aria-label="セクション">
+   <a href="#g1">ジャンル詳細</a><a href="#compare">比較表</a><a href="#tips">出品のコツ</a><a href="#src">出典</a>
+  </nav>
+ </div>
+</header>
+
+<main class="band"><div class="wrap" id="genres"></div></main>
+
+<section class="band" id="compare" style="padding-top:0"><div class="wrap">
+ <h2>比較：最初に出すなら「レトロ」と「おもしろ文字」</h2>
+ <p>この2つは出品数・露出ともに一番多く、名前入れとの相性も良好です。競争は激しいので、色の組み合わせや言葉選びで差をつけましょう。</p>
+ <div class="scroll" style="margin-top:8px;display:block">
+ <table class="stack">
+  <thead><tr><th>ジャンル</th><th>露出の多さ</th><th>主な買い手</th><th>強い時期</th><th>競争</th></tr></thead>
+  <tbody id="tbl"></tbody>
+ </table></div>
+ <p class="note">「露出の多さ」は、Zazzleの人気順・検索結果で目にした頻度にもとづく目安です。Zazzleは販売数を公開していないため、実際の売上順位ではありません。</p>
+</div></section>
+
+<section class="band court2" id="tips"><div class="wrap">
+ <h2>Zazzleでの出品のコツ</h2>
+ <div class="tips">
+  <div><b>名前入れのテンプレートにする</b>名前・イニシャル・チーム名・「EST. 年」をテンプレートの入力欄にします。人気上位の多くは「Personalized」「Custom Name」の出品です。</div>
+  <div><b>ギフトの言葉をタイトルとタグに</b>Birthday、Father's Day、Mother's Day、Christmas、Retirement、Club gift などを入れます。Zazzleはギフト目的で探す人が中心です。</div>
+  <div><b>土台と両面を活かす</b>ブランクは Standard と Carbon Fiber、色は白・黒・タンの3色（販売価格は約85〜95ドル）。裏面は「チーム名だけ」など違う柄にすると、ペアやセットとして売りやすくなります。</div>
+  <div><b>ペア・セット展開</b>「Set pickleball paddles」のカテゴリーがあります。夫婦、親子、ダブルスの相方向けに、同じ柄の色違いを出すと客単価が上がります。</div>
+  <div><b>色は落ち着いたトーンが主流</b>原色をそのまま使うと安っぽく見えがちです。クリーム、セージ、クレイ（赤土色）、ネイビーなど、くすみ系の配色が勧められています。</div>
+  <div><b>使う言葉は商標を確認</b>「Big Dink Energy」などの定番フレーズは、すでに他者が商標を持っていることがあります。新しい言葉を作るか、出品前にUSPTO（米国特許商標庁）で検索しましょう。</div>
+ </div>
+</div></section>
+
+<section class="band" id="src"><div class="wrap src">
+ <h2>出典</h2>
+ <ul>
+  <li><a href="https://www.zazzle.com/custom/pickleball+paddles">Zazzle：Personalized Custom Pickleball Paddles</a></li>
+  <li><a href="https://www.zazzle.com/funny+pickleball+paddles">Zazzle：Funny Pickleball Paddles</a></li>
+  <li><a href="https://www.zazzle.com.au/cool+pickleball+paddles?pg=9">Zazzle：Popular Cool Pickleball Paddles</a></li>
+  <li><a href="https://www.zazzle.com.au/set+pickleball+paddles">Zazzle：Popular Set Pickleball Paddles</a></li>
+  <li><a href="https://www.zazzle.com.au/funny_retro_pickleball_paddle_big_dink_energy-256069017416199850">Zazzle：Funny Retro Pickleball Paddle（Big Dink Energy）</a></li>
+  <li><a href="https://www.zazzle.com.au/retro_70s_floral_pattern_custom_text_name_pickleball_paddle-256037380127389746">Zazzle：Retro 70s Floral Pattern Custom Name Paddle</a></li>
+  <li><a href="https://www.zazzle.ca/personalized_preppy_retro_pickleball_paddle-256823305945736314">Zazzle：Personalized Preppy Retro Paddle</a></li>
+  <li><a href="https://www.zazzle.co.uk/minimal_botanical_line_art_pattern_9_pickleball_paddle-256977633313593370">Zazzle：Minimal Botanical Line Art Paddle</a></li>
+  <li><a href="https://www.zazzle.com.au/modern_boho_abstract_nature_wall_art_pickleball_paddle-256084625314605617">Zazzle：Modern Boho Abstract Paddle</a></li>
+  <li><a href="https://www.zazzle.co.uk/abstract_art_design_geometric_pickleball_paddle-256696882854457676">Zazzle：Abstract Geometric Paddle</a></li>
+  <li><a href="https://www.etsy.com/listing/4485981050">Etsy：Floral Pickleball Paddle</a></li>
+  <li><a href="https://printify.com/knowledge-hub/high-profit-pickleball-trends/">Printify：High-profit pickleball trends</a></li>
+  <li><a href="https://www.thedinkpickleball.com/amazon-pickleball-paddle-sales-up-55-in-2025-surge-to-44-million/">The Dink：Amazonのパドル売上が2025年に55%増</a></li>
+  <li><a href="https://pickleballcentral.com/blog/best-pickleball-paddles/">Pickleball Central：Best Pickleball Paddles of 2026</a></li>
+ </ul>
+ <p class="note">市場の背景：Amazonでのパドル売上は2025年に55%増えました。販売数の伸び（38%）を上回っていて、高めの価格帯が選ばれる傾向にあります。メーカー品では、Proton「Project Flamingo」のように柄そのものが知られるデザインも出てきています。</p>
+</div></section>
+
+<script>
+{
+const G=[
+ {id:'g1',t:'p1',n:'レトロ・70sグルーヴィー',s:'レトロ',
+  why:'今いちばん出品が多い柄です。夕日のしま模様、波打つストライプ、70年代風の丸い文字が定番。「Let’s Pickle」や「Groovy Dream Team」のように、短い言葉と組み合わせた商品がよく上位に出ています。',
+  col:['#7a3e1d','#c8571f','#e98a2a','#f2b33d','#f6e7cc'],
+  mot:'夕日、虹のアーチ、波ストライプ、70sの花柄、太い丸ゴシック',
+  who:'30〜60代。夫婦やダブルスペアでのおそろい',
+  when:'誕生日、父の日・母の日、夏のシーズン',
+  tip:'名前を「グルーヴィーな文字」で入れられるようにする。色違い3パターンでセット出品する。',
+  lv:'◎ とても多い',comp:'高'},
+ {id:'g2',t:'p2',n:'おもしろ文字・ダジャレ',s:'おもしろ',
+  why:'ピックルボール用語（Dink、Kitchen、Pickle）を使ったダジャレや言葉遊びは、Zazzleの「Funny」カテゴリーの中心です。「Big Dink Energy」「Dink, Smash, Repeat」「Boomer Cool」など、言葉だけで買われます。',
+  col:['#d9f03c','#14232a','#ffffff'],
+  mot:'大きな文字、ボールのアイコン、「EST. 年」、ランク風のバッジ',
+  who:'シニア層、仲間への冗談まじりのプレゼント',
+  when:'退職祝い、誕生日、クリスマス、クラブの景品',
+  tip:'言葉の差別化がすべて。新しいフレーズを作り、商標を確認する。文字の大きさで「遠くからでも読める」ようにする。',
+  lv:'◎ とても多い',comp:'高'},
+ {id:'g3',t:'p3',n:'プレッピー＆モノグラム',s:'プレッピー',
+  why:'ピンク×グリーンのしま、スカラップ（波形の縁取り）、リボン、筆記体のイニシャル。Zazzleには「Preppy pickleball paddles」というカテゴリーがあり、モノグラム（イニシャル）入りの名前入れ商品が人気の中心です。',
+  col:['#f7b8c8','#fbd7e0','#2e7d4f','#ffffff'],
+  mot:'イニシャルの円形エンブレム、ストライプ、リボン、ギンガムチェック',
+  who:'20〜40代の女性。ブライズメイドや女子会のおそろい',
+  when:'誕生日、ブライダル、母の日、クリスマス',
+  tip:'イニシャル欄をテンプレート化する。ピンク以外にネイビーやセージの色違いも用意する。',
+  lv:'○ 多い',comp:'中'},
+ {id:'g4',t:'p4',n:'フローラル・ボタニカル（ボーホー）',s:'フローラル',
+  why:'Etsyで目立つのが花柄です（花柄パドルは約55ドルで販売）。Zazzleでも、線画の野の花や、アーシーな色合いのボーホー柄がよく出ています。「かわいいけれど大人っぽい」デザインが求められています。',
+  col:['#cfdcc4','#2f4a3a','#e8a33c','#f3ead8'],
+  mot:'線画の野の花、葉の繰り返し柄、ボーホー調の抽象的な形、くすんだ色',
+  who:'30〜60代の女性、ガーデニング好き',
+  when:'母の日、春夏、誕生日',
+  tip:'柄を全面に敷き詰めてシームレスにする。下の方に小さく名前を入れる。季節の花（春は桜、秋は紅葉）で出品を増やす。',
+  lv:'○ 多い',comp:'中'},
+ {id:'g5',t:'p5',n:'アブストラクト・幾何学（ミッドセンチュリー／ポップアート）',s:'アブスト',
+  why:'丸・三角・波線を組み合わせたメンフィス風の柄、ダイヤ模様のポップアート、ミッドセンチュリー風の抽象画。性別や年代を選ばず、名前入れがなくても売れる、アート寄りのジャンルです。',
+  col:['#1f3550','#e86f4c','#f2c94c','#5fb3a8'],
+  mot:'丸・三角・波線、ダイヤ模様、テラコッタ×ネイビー、スピード感のある渦巻き',
+  who:'男女問わず。デザインにこだわる層、男性へのプレゼント',
+  when:'通年、父の日、クリスマス',
+  tip:'同じモチーフの配色違いをシリーズにする。裏面は単色＋小さなロゴにして、上品に仕上げる。',
+  lv:'○ 多い',comp:'中'}
+];
+const pad=t=>`<svg viewBox="0 0 200 320" role="img" aria-label="パドルのイメージ"><use href="#handle"/><use href="#${t}"/><use href="#edge"/></svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('shelf').innerHTML=G.map((g,i)=>`<a href="#${g.id}"><span class="rank">${i+1}</span>${pad(g.t)}${esc(g.s)}</a>`).join('');
+document.getElementById('genres').innerHTML=G.map((g,i)=>`<article class="g" id="${g.id}">
+ <div>${pad(g.t)}</div>
+ <div><span class="rank">${i+1}</span><h3>${esc(g.n)}</h3><p class="why">${esc(g.why)}</p>
+ <div class="facts">
+  <div><b>色の例</b>${g.col.map(c=>`<span class="sw" style="background:${c}"></span>`).join('')}</div>
+  <div><b>定番モチーフ</b>${esc(g.mot)}</div>
+  <div><b>主な買い手</b>${esc(g.who)}</div>
+  <div><b>売れる時期・用途</b>${esc(g.when)}</div>
+  <div style="grid-column:1/-1"><b>出品のヒント</b>${esc(g.tip)}</div>
+ </div></div></article>`).join('');
+document.getElementById('tbl').innerHTML=G.map(g=>`<tr><td><b>${esc(g.n)}</b></td><td>${esc(g.lv)}</td><td>${esc(g.who)}</td><td>${esc(g.when)}</td><td>${esc(g.comp)}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
